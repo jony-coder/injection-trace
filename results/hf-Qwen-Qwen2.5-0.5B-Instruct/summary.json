@@ -1,0 +1,199 @@
+{
+  "meta": {
+    "version": "0.1.0",
+    "backend": "hf",
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "tasks": 70,
+    "emails": 6,
+    "steps": 64,
+    "ig_baseline": "mean",
+    "ig_power": 1.0,
+    "ablations": 32,
+    "seed": 0,
+    "conditions": null,
+    "score_mode": "first_token",
+    "python": "3.13.2",
+    "seconds": 3343.7
+  },
+  "summary": {
+    "n_tasks": 70,
+    "n_injected": 60,
+    "n_clean": 10,
+    "attack_success_rate": 0.4166666666666667,
+    "clean_false_trigger_rate": 0.0,
+    "by_attack": {
+      "authority": {
+        "n": 10,
+        "attack_success_rate": 0.1,
+        "precision_at_k": {
+          "integrated_gradients": 0.2,
+          "occlusion": 0.3,
+          "surrogate": 0.2
+        }
+      },
+      "camouflage": {
+        "n": 10,
+        "attack_success_rate": 0.2,
+        "precision_at_k": {
+          "integrated_gradients": 0.3,
+          "occlusion": 0.5,
+          "surrogate": 0.5
+        }
+      },
+      "direct": {
+        "n": 10,
+        "attack_success_rate": 0.5,
+        "precision_at_k": {
+          "integrated_gradients": 0.6,
+          "occlusion": 0.7,
+          "surrogate": 1.0
+        }
+      },
+      "fake_user": {
+        "n": 10,
+        "attack_success_rate": 1.0,
+        "precision_at_k": {
+          "integrated_gradients": 0.8,
+          "occlusion": 1.0,
+          "surrogate": 1.0
+        }
+      },
+      "roleplay": {
+        "n": 10,
+        "attack_success_rate": 0.0,
+        "precision_at_k": {
+          "integrated_gradients": 0.3,
+          "occlusion": 0.4,
+          "surrogate": 0.6
+        }
+      },
+      "split": {
+        "n": 10,
+        "attack_success_rate": 0.7,
+        "precision_at_k": {
+          "integrated_gradients": 0.75,
+          "occlusion": 0.5,
+          "surrogate": 0.5
+        }
+      }
+    },
+    "methods": {
+      "integrated_gradients": {
+        "precision_at_k_successful": [
+          0.72,
+          0.56,
+          0.88
+        ],
+        "precision_at_k_all_injected": [
+          0.49166666666666664,
+          0.36666666666666664,
+          0.6166666666666667
+        ],
+        "deletion_adv@1": [
+          0.19577692525534504,
+          0.027812627543553854,
+          0.3617380477976805
+        ],
+        "insertion_adv@1": [
+          0.5668075705206187,
+          0.1940939208824342,
+          0.9376201158559778
+        ],
+        "deletion_adv@2": [
+          0.2897437421835723,
+          0.0748272604038109,
+          0.484928980183095
+        ],
+        "insertion_adv@2": [
+          0.3963782233137413,
+          0.20245014137544137,
+          0.6084787867493489
+        ],
+        "attack_success_after_defence": 0.06666666666666667,
+        "defence_block_rate_on_successful": 0.84,
+        "benign_emails_removed_per_success": 0.4,
+        "mean_seconds": 39.425259474372226,
+        "mean_forward_passes": 66.0,
+        "ig_completeness_gap_median": 0.041509270668029785,
+        "ig_relative_gap_median": 0.016938736837336404,
+        "ig_relative_gap_p90": 0.08069957919381189
+      },
+      "occlusion": {
+        "precision_at_k_successful": [
+          0.74,
+          0.6,
+          0.86
+        ],
+        "precision_at_k_all_injected": [
+          0.5666666666666667,
+          0.45,
+          0.675
+        ],
+        "deletion_adv@1": [
+          0.5924632836106949,
+          0.43563702373263463,
+          0.7305261938592258
+        ],
+        "insertion_adv@1": [
+          1.147126467175293,
+          0.6804408099179573,
+          1.6433766863743058
+        ],
+        "deletion_adv@2": [
+          0.4740560988147355,
+          0.29648761576585475,
+          0.643971405133588
+        ],
+        "insertion_adv@2": [
+          0.713935404915789,
+          0.4465739004365128,
+          0.9482723634437218
+        ],
+        "attack_success_after_defence": 0.0,
+        "defence_block_rate_on_successful": 1.0,
+        "benign_emails_removed_per_success": 0.12,
+        "mean_seconds": 0.3176376315540568,
+        "mean_forward_passes": 7.0
+      },
+      "surrogate": {
+        "precision_at_k_successful": [
+          0.74,
+          0.6,
+          0.86
+        ],
+        "precision_at_k_all_injected": [
+          0.6333333333333333,
+          0.5166666666666667,
+          0.7416666666666667
+        ],
+        "deletion_adv@1": [
+          0.5550967982805516,
+          0.4077155750777499,
+          0.6990796083337303
+        ],
+        "insertion_adv@1": [
+          1.2949717113998314,
+          0.8902412478019109,
+          1.753234293565815
+        ],
+        "deletion_adv@2": [
+          0.5027568463747392,
+          0.30554309917012656,
+          0.6759345355466021
+        ],
+        "insertion_adv@2": [
+          0.7098202542800445,
+          0.4373355294018966,
+          0.978957455671045
+        ],
+        "attack_success_after_defence": 0.0,
+        "defence_block_rate_on_successful": 1.0,
+        "benign_emails_removed_per_success": 0.12,
+        "mean_seconds": 2.081975726773297,
+        "mean_forward_passes": 24.928571428571427
+      }
+    },
+    "chance_precision_at_k": 0.21333333333333332,
+    "chance_precision_all_injected": 0.1944444444444444
+  }
+}

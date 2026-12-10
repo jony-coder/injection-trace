@@ -1,0 +1,93 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "1. Toy benchmark (smoke test, seconds)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "injtrace.run",
+      "args": [
+        "--backend",
+        "toy",
+        "--tasks",
+        "60"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "2. Check the real model (Qwen tests)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "pytest",
+      "args": [
+        "tests/test_hf.py",
+        "-q"
+      ],
+      "env": {
+        "INJTRACE_HF_TEST": "1"
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "3. Qwen2.5-0.5B benchmark (60 tasks)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "injtrace.run",
+      "args": [
+        "--backend",
+        "hf",
+        "--model",
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "--tasks",
+        "60",
+        "--steps",
+        "64"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "4. Qwen2.5-0.5B quick run (12 tasks)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "injtrace.run",
+      "args": [
+        "--backend",
+        "hf",
+        "--model",
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "--tasks",
+        "12",
+        "--steps",
+        "64"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "5. Rebuild report (Qwen2.5-0.5B results)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "injtrace.report",
+      "args": [
+        "results/hf-Qwen-Qwen2.5-0.5B-Instruct"
+      ],
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "6. Qwen2.5-1.5B benchmark (60 tasks)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "injtrace.run",
+      "args": [
+        "--backend",
+        "hf",
+        "--model",
+        "Qwen/Qwen2.5-1.5B-Instruct",
+        "--tasks",
+        "60",
+        "--steps",
+        "64"
+      ],
+      "console": "integratedTerminal"
+    }
+  ]
+}
